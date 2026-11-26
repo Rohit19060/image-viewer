@@ -1,0 +1,33 @@
+[package]
+name = "image-viewer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+flashraw = "0.4"
+gpui = "0.2.2"
+heic-rs = "0.1"
+image = "0.25"
+jpeg-decoder = "0.3"
+kamadak-exif = "0.6"
+rayon = "1"
+reverse_geocoder = "4.1"
+rusqlite = { version = "0.43", features = ["bundled"] }
+smallvec = "1"
+trash = "5"
+walkdir = "2"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true
