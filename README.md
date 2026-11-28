@@ -42,10 +42,10 @@
 
 ## 🚀 Features
 
-- **Gallery** — browse all media or filter by folder with a sidebar tree, breadcrumbs, and subfolder tiles. Sort by name, date, size, or type, and open any image in a full-screen preview.
-- **Duplicates** — scan with *Exact* (byte-for-byte) or *Similar* (perceptual) matching, then select and remove the extras in one click. Copies go to the Recycle Bin, so they can be restored later.
-- **Organizer** — group photos by **Year**, **Event**, or **Place** using EXIF data, correct the suggested labels, and copy or move files into a folder structure of your choosing — with a preview of the changes and an undo button.
-- **Supported media** — common image formats plus HEIC/HEIF and DNG; videos get thumbnails from Windows Explorer and open in your default player.
+- **Gallery** - browse all media or filter by folder with a sidebar tree, breadcrumbs, and subfolder tiles. Sort by name, date, size, or type, and open any image in a full-screen preview.
+- **Duplicates** - scan with _Exact_ (byte-for-byte) or _Similar_ (perceptual) matching, then select and remove the extras in one click. Copies go to the Recycle Bin, so they can be restored later.
+- **Organizer** - group photos by **Year**, **Event**, or **Place** using EXIF data, correct the suggested labels, and copy or move files into a folder structure of your choosing - with a preview of the changes and an undo button.
+- **Supported media** - common image formats plus HEIC/HEIF and DNG; videos get thumbnails from Windows Explorer and open in your default player.
 
 ## 🦋 Prerequisite
 
@@ -72,50 +72,50 @@ On the first launch, click **Open Folder** in the sidebar and choose the root of
 
 ## ❗ Available Commands
 
-| Command | Description |
-| --- | --- |
+| Command                 | Description                                        |
+| ----------------------- | -------------------------------------------------- |
 | `cargo build --release` | Build an optimized executable in `target/release`. |
-| `cargo run --release` | Build and launch Image Viewer. |
-| `cargo test` | Run the unit tests. |
-| `cargo fmt` | Format the source code. |
+| `cargo run --release`   | Build and launch Image Viewer.                     |
+| `cargo test`            | Run the unit tests.                                |
+| `cargo fmt`             | Format the source code.                            |
 
 ### In the app
 
-- **Find Duplicates** — pick *Exact* or *Similar* in the sidebar, scan, then use **Select all but first** and **Move to Recycle Bin**.
-- **Apply to disk** — in the Organizer tab, choose a layout such as `{year}/{event}/{place}`, pick **Copy** or **Move**, review the preview, and confirm. **Undo last** reverses it.
+- **Find Duplicates** - pick _Exact_ or _Similar_ in the sidebar, scan, then use **Select all but first** and **Move to Recycle Bin**.
+- **Apply to disk** - in the Organizer tab, choose a layout such as `{year}/{event}/{place}`, pick **Copy** or **Move**, review the preview, and confirm. **Undo last** reverses it.
 
 ## 👷 Built with
 
-- [Rust](https://www.rust-lang.org/) — the whole application
-- [GPUI](https://github.com/zed-industries/zed) — native UI and rendering
-- [SQLite](https://www.sqlite.org/) (`rusqlite`) — library index and saved labels
-- [rayon](https://github.com/rayon-rs/rayon) — parallel scanning, decoding, and metadata reads
+- [Rust](https://www.rust-lang.org/) - the whole application
+- [GPUI](https://github.com/zed-industries/zed) - native UI and rendering
+- [SQLite](https://www.sqlite.org/) (`rusqlite`) - library index and saved labels
+- [rayon](https://github.com/rayon-rs/rayon) - parallel scanning, decoding, and metadata reads
 
 ## 📂 Directory Structure
 
-> [`src/main.rs`](src/main.rs) — application entry point and window setup
+> [`src/main.rs`](src/main.rs) - application entry point and window setup
 
-> [`src/app.rs`](src/app.rs) — UI views, interactions, and worker coordination
+> [`src/app.rs`](src/app.rs) - UI views, interactions, and worker coordination
 
-> [`src/scan.rs`](src/scan.rs) — recursive folder walk and media classification
+> [`src/scan.rs`](src/scan.rs) - recursive folder walk and media classification
 
-> [`src/decode.rs`](src/decode.rs) — image decoding, scaling, and orientation handling
+> [`src/decode.rs`](src/decode.rs) - image decoding, scaling, and orientation handling
 
-> [`src/thumbs.rs`](src/thumbs.rs) — thumbnail decoding and caching
+> [`src/thumbs.rs`](src/thumbs.rs) - thumbnail decoding and caching
 
-> [`src/dupes.rs`](src/dupes.rs) — exact and perceptual duplicate detection
+> [`src/dupes.rs`](src/dupes.rs) - exact and perceptual duplicate detection
 
-> [`src/metadata.rs`](src/metadata.rs) — EXIF dates, GPS, and descriptions
+> [`src/metadata.rs`](src/metadata.rs) - EXIF dates, GPS, and descriptions
 
-> [`src/organizer.rs`](src/organizer.rs) — grouping, folder layouts, apply, and undo
+> [`src/organizer.rs`](src/organizer.rs) - grouping, folder layouts, apply, and undo
 
-> [`src/db.rs`](src/db.rs) — SQLite index and manual overrides
+> [`src/db.rs`](src/db.rs) - SQLite index and manual overrides
 
-> [`src/shell.rs`](src/shell.rs) — Windows shell helpers for videos and Explorer
+> [`src/shell.rs`](src/shell.rs) - Windows shell helpers for videos and Explorer
 
-> [`src/config.rs`](src/config.rs) — runtime configuration
+> [`src/config.rs`](src/config.rs) - runtime configuration
 
-> [`src/profile.rs`](src/profile.rs) — optional timing output
+> [`src/profile.rs`](src/profile.rs) - optional timing output
 
 ## 🎊 Future Updates
 
